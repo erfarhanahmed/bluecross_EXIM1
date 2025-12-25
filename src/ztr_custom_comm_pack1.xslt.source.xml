@@ -1,0 +1,138 @@
+<?sap.transform simple?>
+<tt:transform xmlns:tt="http://www.sap.com/transformation-templates">
+  <tt:root name="header"/>
+  <tt:root name="lv_billingno"/>
+  <tt:root name="lutno"/>
+  <tt:root name="shippingexim"/>
+  <tt:root name="plantaddress"/>
+  <tt:root name="shiptoaddress"/>
+  <tt:root name="soldtoaddress"/>
+  <tt:root name="billtoaddress"/>
+  <tt:root name="notifyaddress"/>
+  <tt:root name="item"/>
+  <tt:root name="itemtotal"/>
+  <tt:root name="paymenttermstext"/>
+
+  <tt:template>
+    <BillingDocument>
+      <Header>
+        <InvoiceNumber><tt:value ref=".header.BillingDocument"/></InvoiceNumber>
+        <InvoiceDate><tt:value ref=".header.BillingDocumentDate"/></InvoiceDate>
+        <pfino><tt:value ref=".header.vbelv"/></pfino>
+        <pfidt><tt:value ref=".header.erdat"/></pfidt>
+        <Saleno><tt:value ref=".header.salesorder"/></Saleno>
+        <Saledt><tt:value ref=".header.CreationDate"/></Saledt>
+        <CustomerInv><tt:value ref=".header.PurchaseOrderByCustomer"/></CustomerInv>
+        <CustomerInvDate><tt:value ref=".header.BillingDocumentDate"/></CustomerInvDate>
+        <OtherReference/>
+        <VesselFlight><tt:value ref=".shippingexim.ship_dt.shipvessel"/></VesselFlight>
+        <PortofLoading><tt:value ref=".shippingexim.ship_dt.shipportofloading"/></PortofLoading>
+        <CountryofOrigin><tt:value ref=".shippingexim.ship_dt.shipCountryoforgin"/></CountryofOrigin>
+        <CountryofOriginofGoods><tt:value ref=".shippingexim.ship_dt.shipcountryoforgin"/></CountryofOriginofGoods>
+        <CountryofFinalDestination><tt:value ref=".shippingexim.ship_dt.shipdestcountry"/></CountryofFinalDestination>
+        <PortofDischarge><tt:value ref=".shippingexim.ship_dt.shipportofdischarge"/></PortofDischarge>
+        <FinalDestination><tt:value ref=".shiptoaddress.city"/></FinalDestination>
+        <IncoTerms><tt:value ref=".shippingexim.export_doc_dt.IncoTerms"/></IncoTerms>
+        <IncoTermsLocation><tt:value ref=".shippingexim.export_doc_dt.IncoTermsCode"/></IncoTermsLocation>
+        <PaymentTermsDescription><tt:value ref=".paymenttermstext"/></PaymentTermsDescription>
+        <ShippingType><tt:value ref=".shippingexim.ship_dt.ShipmentType"/></ShippingType>
+        <LutARNNo><tt:value ref=".lutno.Lutno"/></LutARNNo>
+        <LutARNDate><tt:value ref=".lutno.Fromdate"/></LutARNDate>
+        <VehicleNo/>
+        <PlaceofLoading/>
+        <PlaceofDischarge/>
+        <Currency><tt:value ref=".header.TransactionCurrency"/></Currency>
+      </Header>
+
+      <Plant>
+        <PlantName><tt:value ref=".plantaddress.Name"/></PlantName>
+        <PlantStreet><tt:value ref=".plantaddress.Street1"/></PlantStreet>
+        <PlantStreet2><tt:value ref=".plantaddress.Street2"/></PlantStreet2>
+        <PlantState><tt:value ref=".plantaddress.State"/></PlantState>
+        <PlantCity><tt:value ref=".plantaddress.city"/></PlantCity>
+        <PlantPostalCode><tt:value ref=".plantaddress.PostalCode"/></PlantPostalCode>
+        <PlantStateCode><tt:value ref=".plantaddress.StateCode"/></PlantStateCode>
+        <PlantGSTIN><tt:value ref=".plantaddress.gstin"/></PlantGSTIN>
+      </Plant>
+
+      <ShiptoParty>
+        <ShiptoPartyName><tt:value ref=".shiptoaddress.Name"/></ShiptoPartyName>
+        <ShiptoPartyStreet><tt:value ref=".shiptoaddress.Street1"/></ShiptoPartyStreet>
+        <ShiptoPartyStreet2><tt:value ref=".shiptoaddress.Street2"/></ShiptoPartyStreet2>
+        <ShiptoPartyCity><tt:value ref=".shiptoaddress.city"/></ShiptoPartyCity>
+        <ShiptoPartyPostalCode><tt:value ref=".shiptoaddress.PostalCode"/></ShiptoPartyPostalCode>
+        <ShiptoPartyState><tt:value ref=".shiptoaddress.State"/></ShiptoPartyState>
+        <ShiptoPartyTelePhoneNumber><tt:value ref=".shiptoaddress.TelePhoneNumber"/></ShiptoPartyTelePhoneNumber>
+        <ShiptoPartyFaxNo><tt:value ref=".shiptoaddress.FaxNo"/></ShiptoPartyFaxNo>
+        <ShiptoPartyVATNo><tt:value ref=".shiptoaddress.VATNo"/></ShiptoPartyVATNo>
+        <ShiptoPartyCountry><tt:value ref=".shiptoaddress.Country"/></ShiptoPartyCountry>
+      </ShiptoParty>
+
+      <SoldtoParty>
+        <SoldtoPartyName><tt:value ref=".soldtoaddress.Name"/></SoldtoPartyName>
+        <SoldtoPartyStreet><tt:value ref=".soldtoaddress.Street1"/></SoldtoPartyStreet>
+        <SoldtoPartyStreet2><tt:value ref=".soldtoaddress.Street2"/></SoldtoPartyStreet2>
+        <SoldtoPartyCity><tt:value ref=".soldtoaddress.city"/></SoldtoPartyCity>
+        <SoldtoPartyPostalCode><tt:value ref=".soldtoaddress.PostalCode"/></SoldtoPartyPostalCode>
+        <SoldtoPartyCountry><tt:value ref=".soldtoaddress.Country"/></SoldtoPartyCountry>
+        <SoldtoPartyTelePhoneNumber><tt:value ref=".soldtoaddress.TelePhoneNumber"/></SoldtoPartyTelePhoneNumber>
+      </SoldtoParty>
+
+      <BillToParty>
+        <BillToPartyName><tt:value ref=".billtoaddress.Name"/></BillToPartyName>
+        <BillToPartyStreet><tt:value ref=".billtoaddress.Street1"/></BillToPartyStreet>
+        <BillToPartyStreet2><tt:value ref=".billtoaddress.Street2"/></BillToPartyStreet2>
+        <BillToPartyCity><tt:value ref=".billtoaddress.city"/></BillToPartyCity>
+        <BillToPartyPostalCode><tt:value ref=".billtoaddress.PostalCode"/></BillToPartyPostalCode>
+        <BilltoPartyCountry><tt:value ref=".billtoaddress.Country"/></BilltoPartyCountry>
+      </BillToParty>
+
+      <NotifyParty>
+        <NotifyPartyName><tt:value ref=".notifyaddress.Name"/></NotifyPartyName>
+        <NotifyPartyStreet><tt:value ref=".notifyaddress.Street1"/></NotifyPartyStreet>
+        <NotifyPartyStreet2><tt:value ref=".notifyaddress.Street2"/></NotifyPartyStreet2>
+        <NotifyPartyCity><tt:value ref=".notifyaddress.city"/></NotifyPartyCity>
+        <NotifyPartyPostalCode><tt:value ref=".notifyaddress.PostalCode"/></NotifyPartyPostalCode>
+        <NotifyPartyCountry><tt:value ref=".notifyaddress.Country"/></NotifyPartyCountry>
+      </NotifyParty>
+
+      <ItemTable>
+        <tt:loop name="wa" ref="item">
+          <ItemRow>
+            <MarkandNos><tt:value ref="$wa.MarkandNos"/></MarkandNos>
+            <NoofKindofPkgs><tt:value ref="$wa.NoofKindofPkgs"/></NoofKindofPkgs>
+            <CONTAINER><tt:value ref="$wa.CONTAINER"/></CONTAINER>
+            <HSNCode><tt:value ref="$wa.HSNCode"/></HSNCode>
+            <HSNText><tt:value ref="$wa.HSNText"/></HSNText>
+            <MatDesc><tt:value ref="$wa.MatDesc"/></MatDesc>
+            <Desc><tt:value ref="$wa.Desc"/></Desc>
+            <Pack><tt:value ref="$wa.Pack"/></Pack>
+            <PROMODESC><tt:value ref="$wa.PROMODESC"/></PROMODESC>
+            <PROMOQTY><tt:value ref="$wa.PROMOQTY"/></PROMOQTY>
+            <shipblno><tt:value ref="$wa.shipblno"/></shipblno>
+            <shipbldate><tt:value ref="$wa.shipbldate"/></shipbldate>
+            <Qty><tt:value ref="$wa.qty"/></Qty>
+            <UOM><tt:value ref="$wa.UOM"/></UOM>
+            <Rate><tt:value ref="$wa.Rate"/></Rate>
+            <Amount><tt:value ref="$wa.Amount"/></Amount>
+            <Itemgrossweight><tt:value ref="$wa.Itemgrossweight"/></Itemgrossweight>
+            <Itemnetweight><tt:value ref="$wa.Itemnetweight"/></Itemnetweight>
+          </ItemRow>
+        </tt:loop>
+      </ItemTable>
+
+      <ItemTotal>
+        <GrossWT><tt:value ref=".itemtotal.GrossWT"/></GrossWT>
+        <NetWT><tt:value ref=".itemtotal.NetWT"/></NetWT>
+        <TareWT><tt:value ref=".shippingexim.export_doc_dt.Volume"/></TareWT>
+        <Pallets><tt:value ref=".shippingexim.export_doc_dt.CBM"/></Pallets>
+        <Frieght><tt:value ref=".itemtotal.Frieght"/></Frieght>
+        <Insurance><tt:value ref=".itemtotal.Insurance"/></Insurance>
+        <Inco><tt:value ref=".itemtotal.Inco"/></Inco>
+        <AMOUNTTOTAL><tt:value ref=".itemtotal.AMOUNTTOTAL"/></AMOUNTTOTAL>
+        <AMTINWORDS><tt:value ref=".itemtotal.AMTINWORDS"/></AMTINWORDS>
+
+      </ItemTotal>
+    </BillingDocument>
+  </tt:template>
+</tt:transform>
